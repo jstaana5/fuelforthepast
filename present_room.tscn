@@ -1,0 +1,241 @@
+[gd_scene format=3 uid="uid://ijmskqbrudg5"]
+
+[ext_resource type="PackedScene" uid="uid://cqe4l4mbbqxry" path="res://player.tscn" id="1_aya4a"]
+[ext_resource type="Script" uid="uid://b231sutaeopgn" path="res://heart_rate.gd" id="2_ge7ny"]
+[ext_resource type="PackedScene" uid="uid://caqpyuugeu541" path="res://capsule_scifi.tscn" id="2_ghqhf"]
+[ext_resource type="Script" uid="uid://cfh1dafep1h1c" path="res://present_room.gd" id="3_present"]
+[ext_resource type="Script" uid="uid://0eke8ynghehj" path="res://console_screen_ui.gd" id="4_screen_ui"]
+[ext_resource type="Script" uid="uid://0prsrtvs3mpl" path="res://console_screen_hit_area.gd" id="5_screen_hit"]
+[ext_resource type="Script" uid="uid://dtyttsyu5xs7w" path="res://Interactable.gd" id="6_interactable"]
+
+[sub_resource type="StandardMaterial3D" id="DarkMetal"]
+albedo_color = Color(0.035, 0.055, 0.075, 1)
+metallic = 0.65
+roughness = 0.42
+
+[sub_resource type="StandardMaterial3D" id="CyanGlow"]
+albedo_color = Color(0.02, 0.45, 0.62, 1)
+emission_enabled = true
+emission = Color(0.05, 0.8, 1, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="BoxShape3D" id="ConsoleScreenHitBox"]
+size = Vector3(0.72, 0.66, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="AmberGlow"]
+albedo_color = Color(0.55, 0.18, 0.035, 1)
+emission_enabled = true
+emission = Color(1, 0.22, 0.035, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="StandardMaterial3D" id="BoxInterior"]
+albedo_color = Color(0.005, 0.012, 0.02, 1)
+metallic = 0.25
+roughness = 0.8
+
+[sub_resource type="BoxShape3D" id="ObjectOutputHitBox"]
+size = Vector3(0.7, 0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="ObjectDropHitBox"]
+size = Vector3(0.8, 0.6, 0.8)
+
+[node name="PresentRoom" type="Node3D" unique_id=1421961554]
+script = ExtResource("3_present")
+
+[node name="ConsoleViewport" type="SubViewport" parent="." unique_id=1091281247]
+size = Vector2i(1024, 768)
+render_target_update_mode = 4
+
+[node name="ConsoleUI" type="Control" parent="ConsoleViewport" unique_id=1106516775]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_screen_ui")
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=534419182]
+use_collision = true
+size = Vector3(10, 0.2, 10)
+material = SubResource("DarkMetal")
+
+[node name="Wall 1" type="CSGBox3D" parent="." unique_id=1333529031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -5)
+use_collision = true
+size = Vector3(10, 3, 0.2)
+material = SubResource("DarkMetal")
+
+[node name="Wall 2" type="CSGBox3D" parent="." unique_id=1722729034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 5)
+use_collision = true
+size = Vector3(10, 3, 0.2)
+material = SubResource("DarkMetal")
+
+[node name="Wall 3" type="CSGBox3D" parent="." unique_id=2043220354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.5, 0)
+use_collision = true
+size = Vector3(0.2, 3, 10)
+material = SubResource("DarkMetal")
+
+[node name="Wall 4" type="CSGBox3D" parent="." unique_id=299940316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.5, 0)
+use_collision = true
+size = Vector3(0.2, 3, 10)
+material = SubResource("DarkMetal")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1209986906]
+transform = Transform3D(1, 0, 0, 0, -0.059306417, 0.9982398, 0, -0.9982398, -0.059306417, 0.5488298, 2.70577, -0.015481111)
+light_color = Color(0.55, 0.72, 0.9, 1)
+light_energy = 0.7
+
+[node name="Player" parent="." unique_id=2095726349 instance=ExtResource("1_aya4a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 3.2)
+
+[node name="Capsule" parent="." unique_id=790380689 instance=ExtResource("2_ghqhf")]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, -0.5, 0)
+
+[node name="MachineGlow" type="OmniLight3D" parent="." unique_id=1898235302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+light_color = Color(0.08, 0.72, 1, 1)
+light_energy = 1.4
+
+[node name="AmberConsoleGlow" type="OmniLight3D" parent="." unique_id=1307516202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 1.2, -1.7)
+light_color = Color(1, 0.25, 0.05, 1)
+light_energy = 0.7
+omni_range = 3.0
+
+[node name="BackWallCyanStrip" type="CSGBox3D" parent="." unique_id=752929402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, -4.86)
+size = Vector3(8, 0.05, 0.04)
+material = SubResource("CyanGlow")
+
+[node name="LeftWallCyanStrip" type="CSGBox3D" parent="." unique_id=1534250654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.86, 2.65, 0)
+size = Vector3(0.04, 0.05, 8)
+material = SubResource("CyanGlow")
+
+[node name="RightWallCyanStrip" type="CSGBox3D" parent="." unique_id=731179793]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.86, 2.65, 0)
+size = Vector3(0.04, 0.05, 8)
+material = SubResource("CyanGlow")
+
+[node name="ConsoleBody" type="CSGBox3D" parent="." unique_id=1027183560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0.9, -1.8)
+size = Vector3(1, 1.8, 0.55)
+material = SubResource("DarkMetal")
+
+[node name="ConsoleDisplay" type="CSGBox3D" parent="." unique_id=1979995719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 1.35, -1.5)
+size = Vector3(0.72, 0.66, 0.025)
+material = SubResource("CyanGlow")
+
+[node name="ConsoleHitArea" type="Area3D" parent="." unique_id=1891719688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 1.35, -1.47)
+collision_mask = 0
+input_capture_on_drag = true
+script = ExtResource("5_screen_hit")
+prompt_text = "Access screen"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ConsoleHitArea" unique_id=409433373]
+shape = SubResource("ConsoleScreenHitBox")
+
+[node name="ConsoleWarningLight" type="CSGBox3D" parent="." unique_id=207219983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0.78, -1.49)
+size = Vector3(0.36, 0.07, 0.025)
+material = SubResource("AmberGlow")
+
+[node name="ObjectOutputTray" type="CSGBox3D" parent="." unique_id=1983404205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0.34, -1.43)
+size = Vector3(0.78, 0.12, 0.32)
+material = SubResource("DarkMetal")
+
+[node name="ObjectOutputSlot" type="CSGBox3D" parent="." unique_id=1465710200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0.405, -1.42)
+size = Vector3(0.58, 0.012, 0.22)
+material = SubResource("BoxInterior")
+
+[node name="ObjectOutputArea" type="Area3D" parent="." unique_id=1054680260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0.62, -1.2)
+collision_layer = 0
+collision_mask = 0
+input_ray_pickable = false
+monitoring = false
+monitorable = false
+script = ExtResource("6_interactable")
+prompt_text = "Pick up object"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ObjectOutputArea" unique_id=1541432916]
+shape = SubResource("ObjectOutputHitBox")
+
+[node name="ObjectDropBox" type="Node3D" parent="." unique_id=854433090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0, -1.8)
+visible = false
+
+[node name="BoxBody" type="CSGBox3D" parent="ObjectDropBox" unique_id=1141782126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
+size = Vector3(0.66, 0.48, 0.62)
+material = SubResource("DarkMetal")
+
+[node name="BoxInterior" type="CSGBox3D" parent="ObjectDropBox" unique_id=541434859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+size = Vector3(0.38, 0.02, 0.34)
+material = SubResource("BoxInterior")
+
+[node name="RimFront" type="CSGBox3D" parent="ObjectDropBox" unique_id=1620054280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, 0.25)
+size = Vector3(0.66, 0.06, 0.12)
+material = SubResource("DarkMetal")
+
+[node name="RimBack" type="CSGBox3D" parent="ObjectDropBox" unique_id=1263093360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, -0.25)
+size = Vector3(0.66, 0.06, 0.12)
+material = SubResource("DarkMetal")
+
+[node name="RimLeft" type="CSGBox3D" parent="ObjectDropBox" unique_id=518992153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.51, 0)
+size = Vector3(0.12, 0.06, 0.38)
+material = SubResource("DarkMetal")
+
+[node name="RimRight" type="CSGBox3D" parent="ObjectDropBox" unique_id=1299088881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.51, 0)
+size = Vector3(0.12, 0.06, 0.38)
+material = SubResource("DarkMetal")
+
+[node name="BoxLight" type="OmniLight3D" parent="ObjectDropBox" unique_id=1493371470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+light_color = Color(0.05, 0.7, 1, 1)
+light_energy = 0.6
+omni_range = 1.8
+
+[node name="DropArea" type="Area3D" parent="ObjectDropBox" unique_id=1756840517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+collision_layer = 0
+collision_mask = 0
+input_ray_pickable = false
+monitoring = false
+monitorable = false
+script = ExtResource("6_interactable")
+prompt_text = "Drop object"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ObjectDropBox/DropArea" unique_id=1175921483]
+shape = SubResource("ObjectDropHitBox")
+
+[node name="FloorCyanStrip" type="CSGBox3D" parent="." unique_id=1629626154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.105, 2.1)
+size = Vector3(4.5, 0.012, 0.035)
+material = SubResource("CyanGlow")
+
+[node name="Hud" type="CanvasLayer" parent="." unique_id=451276816]
+
+[node name="HeartRate" type="Label" parent="Hud" unique_id=1174562661]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -45.0
+offset_right = 156.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "♥ 70 BPM"
+script = ExtResource("2_ge7ny")

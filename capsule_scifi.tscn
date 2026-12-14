@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://caqpyuugeu541"]
+
+[ext_resource type="PackedScene" uid="uid://yortdlvirg4p" path="res://assets/sci-fi_capsule.glb" id="1_g08u6"]
+
+[node name="Capsule" type="Node3D" unique_id=790380689]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, 0)
+
+[node name="Sketchfab_Scene" parent="." unique_id=1767900895 instance=ExtResource("1_g08u6")]
+
+[editable path="Sketchfab_Scene"]

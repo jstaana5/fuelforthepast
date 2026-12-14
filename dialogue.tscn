@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://jg08coayij32"]
+
+[ext_resource type="Script" uid="uid://dk1wsa2k43gdw" path="res://dialogue.gd" id="1_dialogue"]
+
+[node name="Dialogue" type="CanvasLayer" unique_id=900822535]
+script = ExtResource("1_dialogue")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://past_letter.gd" id="1"]
+
+[node name="PastLetter" type="Node3D"]
+script = ExtResource("1")
+scene_id = "letter"
