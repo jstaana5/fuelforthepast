@@ -11,7 +11,7 @@ The leading question of the project is:
 
 ## Play it
 
-**[Play in your browser](ADD-YOUR-GITHUB-PAGES-LINK-HERE)**
+**[Play in your browser](https://jstaana5.github.io/fuelforthepast/)**
 
 Best experienced on a laptop or desktop in a recent version of Chrome, Firefox or Edge, with headphones if you have them.
 
